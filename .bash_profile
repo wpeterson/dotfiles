@@ -25,11 +25,7 @@ export PATH=$PATH:$GOPATH/bin
 eval "$(starship init bash)"
 
 # ASDF
-if [[ -n "$IN_NIX_SHELL" ]]; then
-  echo 'NIX detected, skipping asdf'
-else
-  export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-fi
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 if [ -f `brew --prefix`/etc/bash_completion ]; then
   . `brew --prefix`/etc/bash_completion
@@ -73,10 +69,6 @@ alias bo='EDITOR=subl bundle open'
 alias k='kubectl'
 alias please='sudo'
 
-# NIX / overmind
-alias nx='nix-shell --run bash'
-alias overmindReload='overmind kill; sleep 2; overmind start'
-
 # Project Aliases
 alias dotfiles='cd ~/src/dotfiles'
 alias web='cd ~/src/web'
@@ -87,18 +79,8 @@ IRBRC=./config/.irbrc
 ### Added by the Heroku Toolbelt
 export PATH="/usr/local/heroku/bin:$PATH"
 
-# added by Nix installer
-if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; fi
-
-# Tab Completion Config(s)
-complete -F _ssh sesh
-complete -F _scp seshcp
-
-
 # [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
 eval "$(rbenv init - --no-rehash bash)"
-
-ssh-add ~/.ssh/id_rsa
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
