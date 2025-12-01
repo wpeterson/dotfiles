@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+file_spec="$1"
+search_terms="$2"
+echo "Searching for '$2' in '$1' matching file spec"
+git grep --name-only "$search_terms" | grep "$file_spec"
