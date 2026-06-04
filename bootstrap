@@ -5,13 +5,19 @@ excludes = %w[. .. .config .git README.md .gitignore bootstrap examples]
 dotfiles = Dir.entries(Dir.pwd) - excludes
 
 dotfiles.each do |dotfile|
-  link = "#{target}/#{dotfile}"
-  puts "Linking #{link}"
-  `ln -s #{Dir.pwd}/#{dotfile} #{link}`
+  src = File.expand_path("./#{dotfile}")
+  dst = File.expand_path("#{target}/#{dotfile}")
+
+  if File.symlink?(dst)
+    puts "[SKIP] #{src} => #{dst}"
+  else
+    puts "[LINK] #{src} => #{dst}"
+    `ln -s #{src} #{dst}`
+  end
 end
 
-`mkdir -p ~/Library/KeyBindings`
-`cp DefaultKeyBinding.dict ~/Library/KeyBindings`
-`ln -s ~/.bash_profile ~/.bashrc`
-`mkdir -p ~/.config`
-`ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
+# `mkdir -p ~/Library/KeyBindings`
+# `cp DefaultKeyBinding.dict ~/Library/KeyBindings`
+# `ln -s ~/.bash_profile ~/.bashrc`
+# `mkdir -p ~/.config`
+# `ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
