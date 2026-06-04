@@ -72,6 +72,7 @@ alias please='sudo'
 # Project Aliases
 alias dotfiles='cd ~/src/dotfiles'
 alias web='cd ~/src/web'
+alias sce='cd ~/src/shopify-checkout-extensions'
 
 # IRB Shell config
 IRBRC=./config/.irbrc
