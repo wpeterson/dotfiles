@@ -69,10 +69,18 @@ alias bo='EDITOR=subl bundle open'
 alias k='kubectl'
 alias please='sudo'
 
+# Prod/Staging Kubernetes Config
+alias kubeConfigStage='aws-vault exec stage -- aws eks update-kubeconfig --name babylist-stage-blue --region us-west-1 --alias bl-stage-blue'
+alias kubeConfigProd='aws-vault exec prod -- aws eks update-kubeconfig --name babylist-prod-blue --region us-west-1 --alias bl-prod-blue'
+alias k9s-prod='aws-vault exec prod -- k9s'
+alias k9s-stage='aws-vault exec stage -- k9s'
+
 # Project Aliases
 alias dotfiles='cd ~/src/dotfiles'
 alias web='cd ~/src/web'
 alias sce='cd ~/src/shopify-checkout-extensions'
+alias ill='cd ~/src/infrastructure-live'
+alias ilr='cd ~/src/infrastructure-live-root'
 
 # IRB Shell config
 IRBRC=./config/.irbrc
