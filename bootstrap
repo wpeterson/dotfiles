@@ -16,8 +16,8 @@ dotfiles.each do |dotfile|
   end
 end
 
-# `mkdir -p ~/Library/KeyBindings`
-# `cp DefaultKeyBinding.dict ~/Library/KeyBindings`
-# `ln -s ~/.bash_profile ~/.bashrc`
-# `mkdir -p ~/.config`
-# `ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
+`mkdir -p ~/Library/KeyBindings`
+`cp DefaultKeyBinding.dict ~/Library/KeyBindings`
+`ln -s ~/.bash_profile ~/.bashrc`
+`mkdir -p ~/.config`
+`ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
