@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Deletes local branches that aren't the head of an open GitHub PR.
+# Local branches named pr123 or pr-123 count as tied to PR #123.
+# Always keeps the default branch, the current branch, and branches
+# checked out in other worktrees.
+#
+# Usage: git prune-branches [-f]
+#   Without -f, lists what would be deleted. With -f, deletes it.
+set -euo pipefail
+
+force=false
+[[ "${1:-}" == "-f" ]] && force=true
+
+git rev-parse --git-dir >/dev/null
+
+default=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
+current=$(git branch --show-current)
+
+keep=$(
+  {
+    # Keep both the PR's head branch and local "pr123"/"pr-123" checkouts.
+    gh pr list --state open --limit 5000 --json headRefName,number \
+      -q '.[] | .headRefName, "pr\(.number)", "pr-\(.number)"'
+    echo "$default"
+    echo "$current"
+    git worktree list --porcelain | sed -n 's|^branch refs/heads/||p'
+  } | sed '/^$/d' | sort -u
+)
+
+to_delete=$(
+  git for-each-ref --format='%(refname:short)' refs/heads \
+    | grep -vxF -f <(printf '%s\n' "$keep") || true
+)
+
+if [[ -z "$to_delete" ]]; then
+  echo "Nothing to delete."
+  exit 0
+fi
+
+if ! $force; then
+  echo "Would delete (rerun with -f to delete):"
+  printf '  %s\n' $to_delete
+  exit 0
+fi
+
+# -D because squash-merged branches never look merged to git.
+printf '%s\n' "$to_delete" | xargs git branch -D
