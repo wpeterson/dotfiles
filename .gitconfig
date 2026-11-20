@@ -1,7 +1,7 @@
 [user]
 	name = Winfield Peterson
 	email = winfield.peterson@babylist.com
-	signingkey = /Users/winfield/.ssh/id_rsa
+	signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDoGu1dM6+Y3JiMWE7ryDHdjpIWjAOPVUxuY87mb1oQDsTAt2ppQqSP5xvS3ixxPewAYxRAks45jMpj41fPRCSTj6GMY2HQbNRdEIYiAE18WZIPMIKfCRQPz29oiHfGUsEAFoDbfuW1jV4yfWNnKKswwfanuaIR++2E6dG4YtIXqGv3PbFOKI8C0s6F74uXVvbizsmJOEVxp/ojNoPZIoxnysKwOR7klQxtrLPBmLWsK7tPeWAb8zJaJ3Pf/fhHXYh6NxsYQ1Jr4ZTt83S+ohAg5dhFGH0WM8XZydF7DP+GBLzg0OtcwMHJkAj8hpZLjwJiODTvhziF7ZyTjek8llzOd3HAc34otmvmVqI7qLpGrbD8lxZUtDe0gGdg7dvhFBdx9LCMIq9lB6sD2LfazmtdVxauJJO+gHxSv8+i171F5w/78HHkch7YVQ2EZrfSJzJRxbOogVQdv5q0SrLrZg76gtQ52kzdPAmeS/8eoKEesnGQMKrthF71a1QL/flb+hsBZcYj2QEIo5mpRFLmxosggqc8NI9dwajFww0EuD5f7xKWm5yh1Jsfg9IjzEWW173jKMaB38ijei3Lsma/CnWKVPKu6hO7zr91XEc3KSMmO5xoqspkGyRlwlRbaaynNQLo8tpejkPZubXIMYuVwvq5+Z9mWP5OPphZThV/Pdt9Lw==
 
 [color]
 	ui = true
@@ -65,3 +65,6 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+	allowedSignersFile = /Users/winfield/.ssh/allowed_signers
