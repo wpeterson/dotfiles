@@ -81,6 +81,8 @@ alias web='cd ~/src/web'
 alias sce='cd ~/src/shopify-checkout-extensions'
 alias ill='cd ~/src/infrastructure-live'
 alias ilr='cd ~/src/infrastructure-live-root'
+alias shoes='cd ~/src/bbcode/shoes'
+alias iq='cd ~/src/interview-questions'
 
 # IRB Shell config
 IRBRC=./config/.irbrc
