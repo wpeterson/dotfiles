@@ -68,6 +68,7 @@ alias bo='EDITOR=subl bundle open'
 
 alias k='kubectl'
 alias please='sudo'
+alias code='subl'
 
 # Prod/Staging Kubernetes Config
 alias kubeConfigStage='aws-vault exec stage -- aws eks update-kubeconfig --name babylist-stage-blue --region us-west-1 --alias bl-stage-blue'
