@@ -31,12 +31,11 @@ title. The one exception is the Linear ticket prefix on PR titles (see below).
 ## Linking Linear tickets in PRs
 
 - **IMPORTANT: Whenever a PR fixes a bug or completes a task tied to a Linear
-ticket, put the ticket in the PR title as `[PRJ-NNN] Title`**, where `PRJ` is
-the Linear project code and `NNN` is the ticket number (e.g. `[ABC-123]
-Fixes login redirect loop`). Do this for every PR
-with a Linear ticket available, including tickets mentioned only in the
-conversation.
-- The `[PRJ-NNN]` prefix doesn't count toward the 60-character title limit;
+ticket, put the ticket in the PR title as `Title (PRJ-NNN)`**, where `PRJ` is
+the Linear project code and `NNN` is the ticket number (e.g. `Fixes login
+redirect loop (ABC-123)`). Do this for every PR with a Linear ticket available,
+ including tickets mentioned only in the conversation.
+- The `(PRJ-NNN)` suffix doesn't count toward the 60-character title limit;
 keep the summary after it within that limit.
 - When the ticket is in the title, don't also reference it in the PR
 body or description. This overrides any PR template prompt to list the ticket
