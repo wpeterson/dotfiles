@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 target = ARGV[0] || "~"
 
-excludes = %w[. .. .config .git README.md .gitignore bootstrap examples]
+excludes = %w[. .. .claude .config .git README.md .gitignore bootstrap examples]
 dotfiles = Dir.entries(Dir.pwd) - excludes
 
 dotfiles.each do |dotfile|
@@ -21,3 +21,17 @@ end
 `ln -s ~/.bash_profile ~/.bashrc`
 `mkdir -p ~/.config`
 `ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
+
+# ~/.claude also holds Claude Code's own state, so link files individually.
+`mkdir -p #{target}/.claude`
+%w[CLAUDE.md].each do |file|
+  src = File.expand_path("./.claude/#{file}")
+  dst = File.expand_path("#{target}/.claude/#{file}")
+
+  if File.symlink?(dst) || File.exist?(dst)
+    puts "[SKIP] #{src} => #{dst}"
+  else
+    puts "[LINK] #{src} => #{dst}"
+    File.symlink(src, dst)
+  end
+end

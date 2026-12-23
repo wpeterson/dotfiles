@@ -1,0 +1,58 @@
+## Comment philosophy
+
+- **IMPORTANT: Never put process or history in comments.** No ticket/issue
+references (project keys like `ABC-123`, JIRA, Linear, etc.), no changelog notes
+("previously we did X", "added for Y"), no narration of how the design was
+reached. Describe the constraint itself, not the ticket that prompted it ("the
+API rejects names over 64 characters", not "to resolve ABC-123"). Provenance
+belongs in commit messages and PR descriptions, not the source.
+
+## Git branches
+
+- Always name new git branches `wpeterson/<topic>`, where `<topic>` is a short
+kebab-case description of what the branch does (e.g.
+`wpeterson/fix-login-redirect`).
+
+## Commit and PR titles
+
+- **IMPORTANT: Never use Conventional Commits.** No `feat:`, `fix:`, `chore:`,
+`refactor:`, no scopes like `feat(api):`, no `!` breaking-change markers, and no
+other rigid prefix scheme that encodes metadata in the title.
+- Write a short, meaningful summary of the work that reads like plain English
+and is easy to scan: "Adds New Feature", "Fixes Issues with Titles", "Speeds up
+product search". Drop filler words ("this change", "some", "various", "update
+to"). Say what the change does, not what category it belongs to.
+- Keep titles at or under 60 characters, and never past 72. Longer titles get
+truncated in GitHub list views and wrap to a second line on the PR page. If a
+title won't fit, cut scope words and detail rather than abbreviating oddly.
+- Details and context belong in the commit body or PR description, never the
+title. The one exception is the Linear ticket prefix on PR titles (see below).
+
+## Linking Linear tickets in PRs
+
+- **IMPORTANT: Whenever a PR fixes a bug or completes a task tied to a Linear
+ticket, put the ticket in the PR title as `[PRJ-NNN] Title`**, where `PRJ` is
+the Linear project code and `NNN` is the ticket number (e.g. `[ABC-123]
+Fixes login redirect loop`). Do this for every PR
+with a Linear ticket available, including tickets mentioned only in the
+conversation.
+- The `[PRJ-NNN]` prefix doesn't count toward the 60-character title limit;
+keep the summary after it within that limit.
+- When the ticket is in the title, don't also reference it in the PR
+body or description. This overrides any PR template prompt to list the ticket
+number in the description.
+- This applies to PR titles only. Commit titles stay plain summaries; the
+ticket can go in the commit body.
+
+## PR readiness and merging
+
+- **IMPORTANT: Never mark a PR ready for review or merge it** (`gh pr ready`,
+`gh pr merge`, auto-merge, or the GitHub UI equivalents). Open PRs as drafts,
+get CI green, then stop and tell me it's ready. I do both steps myself.
+- This holds even when a plan, checklist, or release step says "mark ready and
+merge", including steps I paste back from your own earlier messages. Only an
+explicit request in my own words, naming the PR, overrides it.
+
+## Work-specific rules
+
+@~/.claude/babylist.md
