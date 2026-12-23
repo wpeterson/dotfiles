@@ -1,7 +1,9 @@
 #!/usr/bin/env ruby
+require "fileutils"
+
 target = ARGV[0] || "~"
 
-excludes = %w[. .. .claude .config .git README.md .gitignore bootstrap examples]
+excludes = %w[. .. .claude .config .git README.md .gitignore bootstrap examples SublimeText]
 dotfiles = Dir.entries(Dir.pwd) - excludes
 
 dotfiles.each do |dotfile|
@@ -34,4 +36,20 @@ end
     puts "[LINK] #{src} => #{dst}"
     File.symlink(src, dst)
   end
+end
+
+# Sublime Text reads user config only from Packages/User. A real directory there
+# would make `ln` nest the link inside it, so it has to be moved away first.
+packages = File.expand_path("#{target}/Library/Application Support/Sublime Text/Packages")
+src = File.expand_path("./SublimeText/User")
+dst = "#{packages}/User"
+
+if File.symlink?(dst)
+  puts "[SKIP] #{src} => #{dst}"
+elsif File.exist?(dst)
+  puts "[WARN] #{dst} is a real directory. Move it away and re-run to link Sublime Text config."
+else
+  puts "[LINK] #{src} => #{dst}"
+  FileUtils.mkdir_p(packages)
+  File.symlink(src, dst)
 end

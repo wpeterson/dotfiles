@@ -1,7 +1,6 @@
 {
   "caret_extra_top": 1,
   "caret_extra_bottom": 1,
-  "caret_extra_width": 1,
   "caret_style": "smooth",
   "draw_white_space": "all",
   "ensure_newline_at_eof_on_save": true,
@@ -14,15 +13,14 @@
   ],
   "save_on_focus_lost": true,
   "tab_size": 2,
-  "theme": "Gravity One.sublime-theme",
   "translate_tabs_to_spaces": true,
-  "trim_trailing_white_space_on_save": true,
-  "use_tab_stops": true,
+  "trim_trailing_white_space_on_save": "not_on_caret",
   "wrap_width": 120,
   "ignored_packages":
   [
     "Vintage",
   ],
   "font_size": 12,
-  "color_scheme": "Packages/Theme - Gravity/Monokai Gravity.sublime-color-scheme",
+  "color_scheme": "Catppuccin Mocha.sublime-color-scheme",
+  "theme": "Adaptive.sublime-theme",
 }
