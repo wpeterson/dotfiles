@@ -24,9 +24,9 @@ end
 `mkdir -p ~/.config`
 `ln -s #{Dir.pwd}/.config/starship.toml ~/.config/starship.toml`
 
-# ~/.claude also holds Claude Code's own state, so link files individually.
-`mkdir -p #{target}/.claude`
-%w[CLAUDE.md].each do |file|
+# ~/.claude also holds Claude Code's own state, so link entries individually.
+`mkdir -p #{target}/.claude/skills`
+%w[CLAUDE.md skills/standup].each do |file|
   src = File.expand_path("./.claude/#{file}")
   dst = File.expand_path("#{target}/.claude/#{file}")
 
