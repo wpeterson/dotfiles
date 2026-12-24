@@ -6,6 +6,9 @@ references (project keys like `ABC-123`, JIRA, Linear, etc.), no changelog notes
 reached. Describe the constraint itself, not the ticket that prompted it ("the
 API rejects names over 64 characters", not "to resolve ABC-123"). Provenance
 belongs in commit messages and PR descriptions, not the source.
+- Cap comments at 2-3 sentences: the constraint and what a reader would
+otherwise get wrong. Put fuller reasoning in the commit body, and keep PR
+descriptions short too.
 
 ## Git branches
 
@@ -56,6 +59,23 @@ or follow-up serves the same purpose as a PR I already have open, update that
 PR's branch, title and description. Open a separate PR only when I ask for one
 in addition to the existing PR, or when the changes need to merge separately.
 If my wording could mean either, ask first.
+
+## Acting on my behalf
+
+- Act only on my directives. Report findings from PR bots, reviewers and CI
+output with your recommendation, then wait for me to decide.
+- Never reply to PR review comments or resolve threads for me. Summarize how
+each comment was addressed so I can reply myself.
+- Create or edit Linear tickets only when I ask. Report findings in the
+conversation instead; an earlier request to create a ticket doesn't cover later
+edits to it.
+
+## Writing
+
+- Leave the punctuation in my prose alone, especially hyphens. Don't convert
+them to em dashes, even to match surrounding files, and avoid em dashes in prose
+you write for me.
+- List people alphabetically by first name, including me.
 
 ## Work-specific rules
 
