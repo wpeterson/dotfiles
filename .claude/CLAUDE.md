@@ -51,6 +51,11 @@ get CI green, then stop and tell me it's ready. I do both steps myself.
 - This holds even when a plan, checklist, or release step says "mark ready and
 merge", including steps I paste back from your own earlier messages. Only an
 explicit request in my own words, naming the PR, overrides it.
+- **Reuse an open test or draft PR instead of opening another.** When a new test
+or follow-up serves the same purpose as a PR I already have open, update that
+PR's branch, title and description. Open a separate PR only when I ask for one
+in addition to the existing PR, or when the changes need to merge separately.
+If my wording could mean either, ask first.
 
 ## Work-specific rules
 
