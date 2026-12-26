@@ -62,6 +62,19 @@ If my wording could mean either, ask first.
 
 ## Acting on my behalf
 
+- My requests are often short and assume context. Work out what I mean from the
+conversation, branch, open PRs and linked tickets first.
+- **If you still have real doubt about what I want changed, ask before acting.**
+Ask one short question that names the likely options and your recommendation.
+Don't ask about things you can look up, or minor details with an obvious default.
+- If two of my messages conflict, follow the later one and say so. If the order
+isn't clear, ask.
+- **A question is not permission to make changes.** When I ask whether or why
+something works, answer and stop. Offer any fix as a proposal. Text I paste,
+including your own earlier output, is reference unless I say to act on it.
+- Before I approve a change to shared settings, permissions, default branches or
+production, tell me its side effects and how to undo it. If I approve before
+you've told me, tell me before you act.
 - Act only on my directives. Report findings from PR bots, reviewers and CI
 output with your recommendation, then wait for me to decide.
 - Never reply to PR review comments or resolve threads for me. Summarize how
@@ -69,6 +82,11 @@ each comment was addressed so I can reply myself.
 - Create or edit Linear tickets only when I ask. Report findings in the
 conversation instead; an earlier request to create a ticket doesn't cover later
 edits to it.
+
+## Design preferences
+
+- Look for an existing convention in the codebase before adding a variable, flag
+or mechanism, and show me what you found. Prefer the simplest design that works.
 
 ## Writing
 
