@@ -87,6 +87,18 @@ edits to it.
 
 - Look for an existing convention in the codebase before adding a variable, flag
 or mechanism, and show me what you found. Prefer the simplest design that works.
+- **Work out where a change belongs before writing it.** Trace the problem to its
+source, then compare the places it could be fixed, including app versus
+infrastructure. Prefer the one that fixes it for every caller, fits how that
+system is meant to be used, and is actively supported.
+- Don't build on legacy or deprecated systems. If the only practical fix is in
+one, keep it minimal and tell me what the supported alternative would take.
+- **Finish migrations.** Prefer completing one already underway over starting
+another or working around it. Scope new ones to finish in weeks, in slices that
+each move something fully and remove the old version. Removing the old system is
+part of the work, so a plan without that step isn't done.
+- If the best place is a different repo or a much bigger change than I asked for,
+including finishing a migration, recommend it and wait for my decision.
 
 ## Writing
 
