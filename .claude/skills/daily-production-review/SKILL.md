@@ -21,13 +21,14 @@ Run the sources in parallel. Find MCP tools with ToolSearch if they are not load
 
 **incident.io**: incidents created or updated in the window plus any still open, and alerts that fired. Do this early, because it shows what is already known and who has it.
 
-**Cloudflare**: use the query helper in `cloudflare.md`. For each zone, compare with the baseline:
-- requests, 4xx, 5xx, 429s and mitigations by hour
-- top networks (ASN), IPs, JA4 fingerprints, user agents, hosts and paths
+**Cloudflare**: run `scripts/cloudflare_review.js` in `sweep` mode, as described in `cloudflare.md`, with the zones and login paths from the local file. It compares with a week earlier and covers:
+- requests, 4xx, 5xx, 429s and mitigations, listing the hours that rose most
+- the biggest increases by network (ASN), IP, JA4 fingerprint, user agent, host and path
 - low bot scores that still got 200s, which is traffic the rules are missing
-- login, one-time-code and signup volume, for credential stuffing
-- exploit probes (`/.env`, `/.git`, path traversal, remote code execution payloads) and whether any succeeded
-- the account audit log, for unexpected changes
+- login volume, for credential stuffing
+- exploit probes and whether any succeeded
+
+Then run `audit` mode once per account for unexpected changes.
 
 **Datadog**: `scripts/datadog_sweep.sh <start> <end>` lists alerting monitors, error logs by service against last week, and newly seen error types. Then check latency, throughput, queue depth, and database CPU and replica lag with the metrics in the local file, plus security signals.
 
@@ -46,6 +47,8 @@ For each candidate, find out:
 - **Already owned?** Search incident.io, Slack, Linear and open PRs. Read an existing triage critically, since it can miss later errors.
 
 For suspicious traffic, also find who runs the network, what they are collecting, whether the requests are logged in, how much is uncached, and which current rule should have caught it.
+
+Before proposing a WAF rule, run the Cloudflare script in `impact` mode over about two weeks to see whether it would hit real users.
 
 ## 4. Avoid false conclusions
 

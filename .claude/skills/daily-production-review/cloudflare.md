@@ -1,6 +1,22 @@
 # Cloudflare queries
 
-Run this through the Cloudflare MCP `execute` tool. Find the zone ID with `GET /zones?name=<zone>`. Batch several `g()` calls into one execution.
+## Saved script
+
+`scripts/cloudflare_review.js` filters inside the Cloudflare MCP, so only a summary comes back. Read the file, change only the `args` line, and pass the whole function to the MCP `execute` tool.
+
+- **`sweep`**: the daily first pass. Set `zones`, `start`, `end`, and the login `paths`. Rows show this window, then a week earlier, ranked by growth beyond the zone's overall traffic (`trafficGrowth`).
+- **`impact`**: who a proposed WAF rule would affect. Set `filter`, and add any extra customer `paths`. Two weeks takes about 35 seconds. A call can time out at around a minute, so split longer ranges.
+- **`audit`**: account changes. Give one zone per account.
+
+Filters use GraphQL fields, not WAF expressions: `cf.bot_management.ja4 in {"a" "b"}` becomes `ja4_in:["a","b"]`, and `ip.src.asnum eq 64500` becomes `clientAsn:"64500"`. Paths are `LIKE` patterns, where `%` matches anything.
+
+Zones on smaller plans have no `ja4` field, so their JA4 rows say `FAILED: ... does not have access to the field`.
+
+The `impact` verdict is a screen, not proof. Bots can imitate browsers and customers can score low, so read the rows under it.
+
+## One-off queries
+
+Aggregate and filter in the code, and return only the rows needed. Run this through the Cloudflare MCP `execute` tool. Find the zone ID with `GET /zones?name=<zone>`. Batch several `g()` calls into one execution.
 
 ```js
 async () => {
