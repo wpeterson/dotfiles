@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Deletes local branches that aren't the head of an open GitHub PR.
-# Local branches named pr123 or pr-123 count as tied to PR #123.
-# Always keeps the default branch, the current branch, and branches
-# checked out in other worktrees.
+# Deletes local branches that aren't the head of an open GitHub PR, removes
+# the linked worktrees that have them checked out, and prunes worktrees whose
+# directories are gone. Local branches named pr123 or pr-123 count as tied to
+# PR #123. Always keeps the default branch, the current branch and worktree,
+# and the main worktree. Skips worktrees that are locked, detached or have
+# uncommitted or untracked files, and keeps their branches.
 #
 # Usage: git prune-branches [-f]
-#   Without -f, lists what would be deleted. With -f, deletes it.
+#   Without -f, lists what would be removed. With -f, removes it.
 set -euo pipefail
 
 force=false
@@ -15,6 +17,21 @@ git rev-parse --git-dir >/dev/null
 
 default=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
 current=$(git branch --show-current)
+here=$(git rev-parse --show-toplevel)
+
+# One line per worktree: path, branch (empty when detached), state.
+worktrees=$(
+  git worktree list --porcelain | awk '
+    function emit() { if (p != "") print p "\t" b "\t" s }
+    /^worktree / { emit(); p = substr($0, 10); b = ""; s = "" }
+    /^branch /   { b = substr($0, 19) }
+    /^locked/    { s = "locked" }
+    /^prunable/  { if (s == "") s = "prunable" }
+    END          { emit() }
+  '
+)
+main_path=$(printf '%s\n' "$worktrees" | head -1 | cut -f1)
+main_branch=$(printf '%s\n' "$worktrees" | head -1 | cut -f2)
 
 keep=$(
   {
@@ -23,25 +40,68 @@ keep=$(
       -q '.[] | .headRefName, "pr\(.number)", "pr-\(.number)"'
     echo "$default"
     echo "$current"
-    git worktree list --porcelain | sed -n 's|^branch refs/heads/||p'
+    echo "$main_branch"
   } | sed '/^$/d' | sort -u
 )
+
+to_remove=""
+to_prune=""
+skipped=""
+while IFS=$'\t' read -r path branch state; do
+  [[ -z "$path" || "$path" == "$main_path" || "$path" == "$here" ]] && continue
+  if [[ "$state" == "prunable" ]]; then
+    to_prune+="$path"$'\n'
+    continue
+  fi
+  if [[ -z "$branch" ]]; then
+    skipped+="$path (detached HEAD)"$'\n'
+    continue
+  fi
+  grep -qxF -e "$branch" <<<"$keep" && continue
+  if [[ "$state" == "locked" ]]; then
+    skipped+="$path (locked)"$'\n'
+    keep+=$'\n'"$branch"
+  elif [[ -n "$(git -C "$path" status --porcelain)" ]]; then
+    skipped+="$path (uncommitted or untracked files)"$'\n'
+    keep+=$'\n'"$branch"
+  else
+    to_remove+="$path"$'\n'
+  fi
+done <<<"$worktrees"
 
 to_delete=$(
   git for-each-ref --format='%(refname:short)' refs/heads \
     | grep -vxF -f <(printf '%s\n' "$keep") || true
 )
 
-if [[ -z "$to_delete" ]]; then
+list() { printf '%s\n' "$1" | sed '/^$/d; s/^/  /'; }
+
+if [[ -n "$skipped" ]]; then
+  echo "Skipping worktrees:"
+  list "$skipped"
+fi
+
+if [[ -z "$to_remove$to_prune$to_delete" ]]; then
   echo "Nothing to delete."
   exit 0
 fi
 
 if ! $force; then
-  echo "Would delete (rerun with -f to delete):"
-  printf '  %s\n' $to_delete
+  if [[ -n "$to_remove" ]]; then echo "Would remove worktrees:"; list "$to_remove"; fi
+  if [[ -n "$to_prune" ]]; then echo "Would prune missing worktrees:"; list "$to_prune"; fi
+  if [[ -n "$to_delete" ]]; then echo "Would delete branches:"; list "$to_delete"; fi
+  echo "Rerun with -f to delete."
   exit 0
 fi
 
+# Without --force, git refuses to remove a worktree that changed since the
+# check above.
+while IFS= read -r path; do
+  [[ -z "$path" ]] && continue
+  git worktree remove "$path"
+  echo "Removed worktree $path"
+done <<<"$to_remove"
+if [[ -n "$to_prune" ]]; then git worktree prune -v; fi
+
 # -D because squash-merged branches never look merged to git.
-printf '%s\n' "$to_delete" | xargs git branch -D
+if [[ -n "$to_delete" ]]; then printf '%s\n' "$to_delete" | xargs git branch -D; fi
