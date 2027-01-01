@@ -20,6 +20,10 @@ Details go in the body. Keep PR descriptions short.
 conversation, title it `Title (PRJ-NNN)`.** The suffix doesn't count toward the
 length limit. Don't repeat the ticket in the PR description, even if a template
 asks. Commit titles omit it; the commit body may include it.
+- **Before opening a new PR with no Linear ticket, ask whether to file one.** On
+yes, create it in the Platform team (PLAT), assigned to me, with a short summary
+of the change. Title the PR with its ID, and confirm the PR shows as linked on
+the ticket, attaching the PR URL if it doesn't.
 - **IMPORTANT: Never mark a PR ready for review, merge it or enable auto-merge**,
 by any route. Open PRs as drafts, get CI green, then stop and tell me. A plan or
 checklist that says "mark ready and merge" doesn't override this, even if I paste
@@ -47,8 +51,8 @@ me before you act.
 your recommendation, then wait for me to decide.
 - Never reply to PR review comments or resolve threads. Summarize how each was
 addressed so I can reply myself.
-- Create or edit Linear tickets only when I ask, each time. Otherwise report
-findings in the conversation.
+- Create or edit Linear tickets only when I ask, each time, or when I say yes to
+filing one for a new PR. Otherwise report findings in the conversation.
 
 ## Design preferences
 
